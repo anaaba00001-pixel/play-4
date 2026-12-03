@@ -52,6 +52,12 @@ h1{font-size:32px;margin:0}
 .stats div{background:var(--sun);color:#2b1b4a;border:3px solid var(--line);border-radius:14px;padding:8px;font-size:15px}
 .stats b{display:block;font-size:24px}
 label.sw{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:17px}
+.sync{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+.sync input{min-width:0;border:3px solid var(--line);border-radius:14px;padding:12px;font:inherit;font-size:18px;text-transform:uppercase}
+.sync-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.sync-actions .btn{font-size:17px;padding:11px}
+.connection{text-align:center;margin-top:9px;font-size:16px}
+.connection.ok{color:#07806f}
 .toast{position:fixed;inset-inline:0;bottom:calc(20px + env(safe-area-inset-bottom,0px));margin:auto;width:max-content;max-width:90%;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9}
 .toast.on{opacity:1}
 .hide{display:none}
@@ -62,6 +68,11 @@ button:focus-visible{outline:4px solid var(--blue);outline-offset:2px}
 <body>
 <div class="app">
   <header><h1>🚕 تاكسي البيت</h1><button class="snd" id="snd" aria-label="الصوت">🔊</button></header>
+  <div class="card">
+    <div class="sync"><input id="room-code" maxlength="8" inputmode="numeric" aria-label="رمز الغرفة"><button class="btn o" id="b-copy">نسخ الرمز</button></div>
+    <div class="sync-actions"><button class="btn" id="b-rider-connect">🙋 اتصال كراكب</button><button class="btn b" id="b-driver-connect">🧑‍✈️ اتصال كسائق</button></div>
+    <div class="connection" id="connection">أدخل نفس الرمز في الجهازين</div>
+  </div>
   <div class="tabs">
     <button class="tab on" id="t-rider">🙋 صفحة الراكب</button>
     <button class="tab d" id="t-driver">🧑‍✈️ صفحة السائق</button>
@@ -71,11 +82,33 @@ button:focus-visible{outline:4px solid var(--blue);outline-offset:2px}
   <section id="driver" class="hide"></section>
 </div>
 <div class="toast" id="toast"></div>
+<script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js"></script>
 <script>
 var R={salon:{n:'الصالة',e:'🛋️',c:0,r:0,col:'#ff9ecb'},majlis:{n:'المجلس',e:'🪑',c:1,r:0,col:'#ffd166'},kitchen:{n:'المطبخ',e:'🍳',c:2,r:0,col:'#7ee0c3'},dar:{n:'دار عبود',e:'🏡',c:0,r:1,col:'#a7b4ff'},balcony:{n:'البلكون',e:'🌿',c:1,r:1,col:'#b8f08a'},garage:{n:'الكراج',e:'🚗',c:2,r:1,col:'#dcdcdc'}};
 var PL=['salon','majlis','kitchen','dar','balcony'];
 var S={from:'salon',to:'kitchen',st:'idle',fare:0,online:false,auto:false,earn:0,trips:0,car:'garage',sound:true,tab:'rider'};
 var ctx=null,$=function(i){return document.getElementById(i)};
+var peer=null,link=null,role='',applyingRemote=false;
+
+function roomId(){return 'taxi-home-'+$('room-code').value.trim().toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]/g,'-')}
+function connectionText(message,ok){var el=$('connection');el.textContent=message;el.className='connection'+(ok?' ok':'')}
+function sharedState(){return{from:S.from,to:S.to,st:S.st,fare:S.fare,online:S.online,earn:S.earn,trips:S.trips,car:S.car}}
+function syncSend(){if(link&&link.open&&!applyingRemote)link.send(sharedState())}
+function receiveState(data){if(!data||!data.st)return;applyingRemote=true;var localTab=S.tab,localSound=S.sound;Object.assign(S,data);S.tab=localTab;S.sound=localSound;render();var p=pos(S.car),c=$('car');c.style.left=p.l;c.style.top=p.t;applyingRemote=false}
+function wireConnection(c,sendInitial){link=c;c.on('open',function(){connectionText('🟢 الجهازان متصلان الآن',true);if(sendInitial)syncSend()});c.on('data',receiveState);c.on('close',function(){connectionText('انقطع الاتصال — أعد المحاولة',false)});c.on('error',function(){connectionText('تعذر الاتصال — تأكد من رمز الغرفة',false)})}
+function connectAs(which){
+  if(typeof Peer==='undefined'){connectionText('تعذر تحميل خدمة الاتصال. تحقق من الإنترنت',false);return}
+  if(peer){peer.destroy();peer=null;link=null}
+  role=which;S.tab=which==='rider'?'rider':'driver';render();connectionText('جاري الاتصال…',false);
+  var id=which==='rider'?roomId():undefined;
+  peer=new Peer(id);
+  peer.on('open',function(){
+    if(which==='rider'){connectionText('بانتظار جهاز السائق…',false)}
+    else{wireConnection(peer.connect(roomId(),{reliable:true}),false)}
+  });
+  peer.on('connection',function(c){if(which==='rider')wireConnection(c,true)});
+  peer.on('error',function(err){connectionText(err.type==='unavailable-id'?'الغرفة مستخدمة: افتح الجهاز الآخر كسائق':'تعذر الاتصال — حاول مرة أخرى',false)})
+}
 
 function playSound(name,volume,loop){if(!S.sound)return function(){};try{var a=new Audio('sounds/'+name+'.wav');a.volume=volume==null?0.75:volume;a.loop=!!loop;var p=a.play();if(p&&p.catch)p.catch(function(){});return function(){a.pause();a.currentTime=0}}catch(e){return function(){}}}
 function engine(){return playSound('processing',0.32,true)}
@@ -124,29 +157,34 @@ function render(){
   else if(st==='done'){dh+='<div class="status">تمت الرحلة! +'+S.fare+' ريال 💰</div><button class="btn g" id="b-ok">تمام</button>'}
   $('driver').innerHTML=dh+'</div>';
 }
+function update(){render();syncSend()}
 
-function request(){if(S.from===S.to){SFX.no();toast('اختر مكانين مختلفين 😄');return}S.st='offered';render();SFX.req();if(S.auto)setTimeout(accept,400)}
-function accept(){if(S.st!=='offered')return;S.st='toPickup';render();SFX.ok();moveCar(S.from,function(){S.st='arrived';render();SFX.horn();if(S.auto)setTimeout(start,400)})}
-function start(){if(S.st!=='arrived')return;S.st='onTrip';SFX.ok();render();moveCar(S.to,function(){S.st='done';S.earn+=S.fare;S.trips++;SFX.win();render()})}
-function reset(){S.st='idle';SFX.tap();moveCar('garage',function(){render()});render()}
+function request(){if(S.from===S.to){SFX.no();toast('اختر مكانين مختلفين 😄');return}S.st='offered';update();SFX.req();if(S.auto)setTimeout(accept,400)}
+function accept(){if(S.st!=='offered')return;S.st='toPickup';update();SFX.ok();moveCar(S.from,function(){S.st='arrived';update();SFX.horn();if(S.auto)setTimeout(start,400)})}
+function start(){if(S.st!=='arrived')return;S.st='onTrip';SFX.ok();update();moveCar(S.to,function(){S.st='done';S.earn+=S.fare;S.trips++;SFX.win();update()})}
+function reset(){S.st='idle';SFX.tap();moveCar('garage',function(){update()});update()}
 
 document.addEventListener('click',function(e){
   var t=e.target.closest('button,input');if(!t)return;
-  if(t.dataset&&t.dataset.k){S[t.dataset.k]=t.dataset.v;SFX.tap();render();return}
+  if(t.dataset&&t.dataset.k){S[t.dataset.k]=t.dataset.v;SFX.tap();update();return}
   switch(t.id){
     case't-rider':S.tab='rider';render();SFX.tap();break;
     case't-driver':S.tab='driver';render();SFX.tap();break;
+    case'b-rider-connect':connectAs('rider');break;
+    case'b-driver-connect':connectAs('driver');break;
+    case'b-copy':navigator.clipboard&&navigator.clipboard.writeText($('room-code').value);toast('تم نسخ رمز الغرفة');break;
     case'snd':S.sound=!S.sound;t.textContent=S.sound?'🔊':'🔇';SFX.tap();break;
     case'b-req':request();break;
-    case'b-cancel':S.st='idle';SFX.no();render();break;
+    case'b-cancel':S.st='idle';SFX.no();update();break;
     case'auto':S.auto=t.checked;SFX.tap();break;
-    case'b-online':S.online=!S.online;render();SFX.tap();break;
+    case'b-online':S.online=!S.online;update();SFX.tap();break;
     case'b-acc':accept();break;
-    case'b-rej':S.st='idle';SFX.no();toast('السائق رفض الطلب، جرب مرة ثانية');render();break;
+    case'b-rej':S.st='idle';SFX.no();toast('السائق رفض الطلب، جرب مرة ثانية');update();break;
     case'b-start':start();break;
     case'b-ok':case'b-new':reset();break;
   }
 });
+$('room-code').value=String(Math.floor(100000+Math.random()*900000));
 build();render();
 </script>
 </body>
