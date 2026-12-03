@@ -9,43 +9,49 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1233;--ink:#fff4de;--card:#2c1f4d;--line:#fff4de}}
 :root[data-theme="dark"]{--bg:#1c1233;--ink:#fff4de;--card:#2c1f4d;--line:#fff4de}
 *{box-sizing:border-box}
+button,input{touch-action:manipulation}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,"Segoe UI","Noto Naskh Arabic",Arial,sans-serif;font-weight:700;min-height:100%}
 .app{max-width:560px;margin:0 auto;padding:14px}
 header{display:flex;align-items:center;justify-content:space-between;gap:8px}
-h1{font-size:26px;margin:0}
+h1{font-size:32px;margin:0}
 .snd{border:3px solid var(--line);background:var(--sun);color:#2b1b4a;border-radius:50%;width:44px;height:44px;font-size:20px;cursor:pointer}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
-.tab{border:3px solid var(--line);border-radius:16px;padding:12px;font:inherit;font-size:17px;background:var(--card);color:var(--ink);cursor:pointer;box-shadow:0 4px 0 var(--line)}
+.tab{border:3px solid var(--line);border-radius:16px;padding:14px;font:inherit;font-size:20px;background:var(--card);color:var(--ink);cursor:pointer;box-shadow:0 4px 0 var(--line)}
 .tab.on{background:var(--pink);color:#fff}
 .tab.on.d{background:var(--blue)}
 .map{position:relative;direction:ltr;height:230px;border:3px solid var(--line);border-radius:20px;overflow:hidden;background:#fff}
-.room{position:absolute;width:33.333%;height:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#2b1b4a;font-size:15px;border:2px dashed rgba(43,27,74,.35);direction:rtl;transition:filter .3s}
-.room b{font-size:26px;line-height:1}
+.room{position:absolute;width:33.333%;height:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#2b1b4a;font-size:18px;border:2px dashed rgba(43,27,74,.35);direction:rtl;transition:filter .3s}
+.room b{font-size:31px;line-height:1.1}
 .room.pick{outline:4px solid #2b1b4a;outline-offset:-6px;filter:saturate(1.4)}
 .room.drop{outline:4px dotted #2b1b4a;outline-offset:-6px;filter:saturate(1.4)}
 .tag{position:absolute;top:4px;inset-inline-start:6px;font-size:18px}
-#car{position:absolute;font-size:34px;transform:translate(-50%,-50%);transition:left 1.6s ease-in-out,top 1.6s ease-in-out;z-index:3;filter:drop-shadow(0 3px 0 rgba(0,0,0,.25))}
+#car{position:absolute;font-size:34px;transform:translate(-50%,-50%);transition:left .65s ease-in-out,top .65s ease-in-out;z-index:3;filter:drop-shadow(0 3px 0 rgba(0,0,0,.25));will-change:left,top}
 #car.go{animation:bob .35s infinite alternate}
 @keyframes bob{to{margin-top:-5px}}
 .card{background:var(--card);border:3px solid var(--line);border-radius:20px;padding:14px;margin-top:12px;box-shadow:0 5px 0 var(--line)}
-.card h2{font-size:18px;margin:0 0 8px}
+.card h2{font-size:22px;margin:0 0 8px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.chip{border:3px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:15px;cursor:pointer}
+.chip{border:3px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 16px;font:inherit;font-size:18px;cursor:pointer}
 .chip.sel{background:var(--mint);color:#06332c}
 .chip.sel.to{background:var(--sun);color:#2b1b4a}
-.btn{width:100%;border:3px solid var(--line);border-radius:16px;padding:14px;font:inherit;font-size:18px;color:#fff;background:var(--pink);cursor:pointer;box-shadow:0 5px 0 var(--line);margin-top:6px}
+.btn{width:100%;border:3px solid var(--line);border-radius:16px;padding:15px;font:inherit;font-size:21px;color:#fff;background:var(--pink);cursor:pointer;box-shadow:0 5px 0 var(--line);margin-top:6px}
 .btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
 .btn.g{background:var(--mint);color:#06332c}
 .btn.b{background:var(--blue)}
 .btn.o{background:var(--card);color:var(--ink)}
 .row{display:flex;gap:8px}
-.status{font-size:20px;text-align:center;padding:6px 0}
-.fare{display:flex;justify-content:space-between;font-size:17px}
+.status{font-size:24px;text-align:center;padding:8px 0}
+.fare{display:flex;justify-content:space-between;gap:12px;font-size:20px}
+.trip-info{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 14px}
+.trip-info div{background:var(--bg);border:3px solid var(--line);border-radius:16px;padding:12px;text-align:center;font-size:16px}
+.trip-info b{display:block;margin-top:5px;font-size:21px}
+.destination{background:var(--sun);color:#2b1b4a;border:3px solid var(--line);border-radius:16px;padding:14px;text-align:center;font-size:18px;margin:10px 0}
+.destination b{display:block;font-size:25px;margin-top:5px}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center}
 .stats div{background:var(--sun);color:#2b1b4a;border:3px solid var(--line);border-radius:14px;padding:8px;font-size:15px}
 .stats b{display:block;font-size:24px}
-label.sw{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px}
+label.sw{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:17px}
 .toast{position:fixed;inset-inline:0;bottom:calc(20px + env(safe-area-inset-bottom,0px));margin:auto;width:max-content;max-width:90%;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9}
 .toast.on{opacity:1}
 .hide{display:none}
@@ -71,10 +77,9 @@ var PL=['salon','majlis','kitchen','dar','balcony'];
 var S={from:'salon',to:'kitchen',st:'idle',fare:0,online:false,auto:false,earn:0,trips:0,car:'garage',sound:true,tab:'rider'};
 var ctx=null,$=function(i){return document.getElementById(i)};
 
-function audio(){if(!S.sound)return null;try{ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();return ctx}catch(e){return null}}
-function tone(f,d,t,at,v){var a=audio();if(!a)return;try{var o=a.createOscillator(),g=a.createGain(),s=a.currentTime+(at||0);o.type=t||'sine';o.frequency.value=f;g.gain.setValueAtTime(v||.15,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g);g.connect(a.destination);o.start(s);o.stop(s+d+.02)}catch(e){}}
-function engine(){var a=audio();if(!a)return function(){};try{var o=a.createOscillator(),g=a.createGain(),l=a.createOscillator(),lg=a.createGain(),now=a.currentTime;o.type='sawtooth';o.frequency.setValueAtTime(85,now);o.frequency.linearRampToValueAtTime(125,now+.7);l.frequency.value=7;lg.gain.value=9;l.connect(lg);lg.connect(o.frequency);g.gain.setValueAtTime(.001,now);g.gain.exponentialRampToValueAtTime(.045,now+.08);o.connect(g);g.connect(a.destination);o.start();l.start();return function(){var x=a.currentTime;g.gain.cancelScheduledValues(x);g.gain.setValueAtTime(Math.max(g.gain.value,.001),x);g.gain.exponentialRampToValueAtTime(.001,x+.12);o.stop(x+.14);l.stop(x+.14)}}catch(e){return function(){}}}
-var SFX={tap:function(){tone(660,.08,'square',0,.08)},req:function(){tone(784,.12,'triangle');tone(988,.2,'triangle',.13)},ok:function(){[523,659,784].forEach(function(f,i){tone(f,.15,'triangle',i*.1)})},horn:function(){tone(330,.22,'sawtooth',0,.1);tone(330,.22,'sawtooth',.3,.1)},go:function(){tone(220,.25,'square',0,.07);tone(330,.3,'square',.15,.07)},win:function(){[523,659,784,1047,1319].forEach(function(f,i){tone(f,.2,'triangle',i*.09)})},no:function(){tone(200,.25,'sawtooth',0,.1)}};
+function playSound(name,volume,loop){if(!S.sound)return function(){};try{var a=new Audio('sounds/'+name+'.wav');a.volume=volume==null?0.75:volume;a.loop=!!loop;var p=a.play();if(p&&p.catch)p.catch(function(){});return function(){a.pause();a.currentTime=0}}catch(e){return function(){}}}
+function engine(){return playSound('processing',0.32,true)}
+var SFX={tap:function(){playSound('tap',0.45)},req:function(){playSound('new-customer',0.8)},ok:function(){playSound('success',0.65)},horn:function(){playSound('scan',0.8)},go:function(){playSound('key',0.5)},win:function(){playSound('coin',0.8);setTimeout(function(){playSound('success',0.7)},180)},no:function(){playSound('error',0.7)}};
 
 function toast(m){var t=$('toast');t.textContent=m;t.className='toast on';clearTimeout(toast.h);toast.h=setTimeout(function(){t.className='toast'},2200)}
 function dist(a,b){var x=R[a].c-R[b].c,y=R[a].r-R[b].r;return Math.sqrt(x*x+y*y)}
@@ -83,7 +88,7 @@ function pos(k){return{l:(R[k].c*33.333+16.667)+'%',t:(R[k].r*50+25)+'%'}}
 
 function build(){var m=$('map'),h='';for(var k in R){var r=R[k];h+='<div class="room" id="r-'+k+'" style="left:'+(r.c*33.333)+'%;top:'+(r.r*50)+'%;background:'+r.col+'"><span class="tag" id="g-'+k+'"></span><b>'+r.e+'</b>'+r.n+'</div>'}m.insertAdjacentHTML('afterbegin',h)}
 
-function moveCar(k,cb){var p=pos(k),c=$('car'),stopEngine;S.car=k;c.classList.add('go');c.style.left=p.l;c.style.top=p.t;SFX.go();stopEngine=engine();setTimeout(function(){stopEngine();c.classList.remove('go');if(cb)cb()},1700)}
+function moveCar(k,cb){var p=pos(k),c=$('car'),stopEngine;S.car=k;c.classList.add('go');c.style.left=p.l;c.style.top=p.t;SFX.go();stopEngine=engine();setTimeout(function(){stopEngine();c.classList.remove('go');if(cb)cb()},700)}
 
 function chips(key){return PL.map(function(k){return '<button class="chip'+(S[key]===k?' sel'+(key==='to'?' to':''):'')+'" data-k="'+key+'" data-v="'+k+'"'+(S.st!=='idle'?' disabled':'')+'>'+R[k].e+' '+R[k].n+'</button>'}).join('')}
 
@@ -95,16 +100,16 @@ function render(){
   $('rider').className=S.tab==='rider'?'':'hide';
   $('driver').className=S.tab==='driver'?'':'hide';
   for(var k in R){$('r-'+k).classList.remove('pick','drop');$('g-'+k).textContent=''}
-  $('r-'+S.from).classList.add('pick');$('g-'+S.from).textContent='📍';
+  if(S.tab==='rider'){$('r-'+S.from).classList.add('pick');$('g-'+S.from).textContent='📍'}
   $('r-'+S.to).classList.add('drop');$('g-'+S.to).textContent='🏁';
   var p=pos(S.car),c=$('car');if(!c.style.left){c.style.left=p.l;c.style.top=p.t}
   S.fare=calcFare();
   var st=S.st,rh='<div class="card"><div class="status">'+TXT[st]+'</div>';
-  if(st==='idle'){rh+='<h2>📍 من وين؟</h2><div class="chips">'+chips('from')+'</div><h2>🏁 إلى وين؟</h2><div class="chips">'+chips('to')+'</div><div class="fare"><span>السعر</span><span>'+S.fare+' ريال</span></div><button class="btn" id="b-req">اطلب سيارة 🚕</button>'+
+  if(st==='idle'){rh+='<h2>📍 من وين؟</h2><div class="chips">'+chips('from')+'</div><h2>🏁 إلى وين؟</h2><div class="chips">'+chips('to')+'</div><div class="trip-info"><div>موقعك الآن<b>'+R[S.from].e+' '+R[S.from].n+'</b></div><div>وجهتك<b>'+R[S.to].e+' '+R[S.to].n+'</b></div></div><div class="fare"><span>سعر الرحلة</span><strong>'+S.fare+' ريال</strong></div><button class="btn" id="b-req">اطلب سيارة 🚕</button>'+
     '<label class="sw"><input type="checkbox" id="auto"'+(S.auto?' checked':'')+'> سائق آلي (للتجربة بدون صفحة السائق)</label>'}
-  else if(st==='offered'){rh+='<div class="fare"><span>'+R[S.from].n+' ← '+R[S.to].n+'</span><span>'+S.fare+' ريال</span></div>'+(S.online||S.auto?'':'<p>روح لصفحة السائق واضغط «متصل» عشان يستلم الطلب.</p>')+'<button class="btn o" id="b-cancel">إلغاء الطلب</button>'}
-  else if(st==='done'){rh+='<div class="fare"><span>'+R[S.from].n+' ← '+R[S.to].n+'</span><span>'+S.fare+' ريال</span></div><button class="btn g" id="b-new">رحلة جديدة 🎈</button>'}
-  else{rh+='<div class="fare"><span>'+R[S.from].n+' ← '+R[S.to].n+'</span><span>'+S.fare+' ريال</span></div>'}
+  else if(st==='offered'){rh+='<div class="trip-info"><div>الانطلاق<b>'+R[S.from].e+' '+R[S.from].n+'</b></div><div>الوجهة<b>'+R[S.to].e+' '+R[S.to].n+'</b></div></div><div class="fare"><span>السعر</span><strong>'+S.fare+' ريال</strong></div>'+(S.online||S.auto?'':'<p>روح لصفحة السائق واضغط «متصل» عشان يستلم الطلب.</p>')+'<button class="btn o" id="b-cancel">إلغاء الطلب</button>'}
+  else if(st==='done'){rh+='<div class="trip-info"><div>من<b>'+R[S.from].e+' '+R[S.from].n+'</b></div><div>إلى<b>'+R[S.to].e+' '+R[S.to].n+'</b></div></div><div class="fare"><span>المبلغ</span><strong>'+S.fare+' ريال</strong></div><button class="btn g" id="b-new">رحلة جديدة 🎈</button>'}
+  else{rh+='<div class="trip-info"><div>نقطة الانطلاق<b>'+R[S.from].e+' '+R[S.from].n+'</b></div><div>وجهتك<b>'+R[S.to].e+' '+R[S.to].n+'</b></div></div><div class="fare"><span>السعر</span><strong>'+S.fare+' ريال</strong></div>'}
   $('rider').innerHTML=rh+'</div>';
 
   var dh='<div class="card"><div class="stats"><div>أرباحك<b>'+S.earn+' ريال</b></div><div>الرحلات<b>'+S.trips+'</b></div></div>';
@@ -112,16 +117,16 @@ function render(){
   dh+='<div class="card">';
   if(!S.online&&!S.auto){dh+='<div class="status">اتصل عشان تستقبل الطلبات 😴</div>'}
   else if(st==='idle'||st==='done'&&false){dh+='<div class="status">ننتظر طلب جديد… ⏳</div>'}
-  else if(st==='offered'){dh+='<div class="status">🔔 طلب جديد!</div><div class="fare"><span>'+R[S.from].e+' '+R[S.from].n+' ← '+R[S.to].e+' '+R[S.to].n+'</span><span>'+S.fare+' ريال</span></div><div class="row"><button class="btn g" id="b-acc">قبول ✅</button><button class="btn o" id="b-rej">رفض ❌</button></div>'}
-  else if(st==='toPickup'){dh+='<div class="status">رايح لـ '+R[S.from].n+'… 🚗💨</div>'}
+  else if(st==='offered'){dh+='<div class="status">🔔 طلب جديد!</div><div class="destination">الوجهة فقط<b>'+R[S.to].e+' '+R[S.to].n+'</b></div><div class="fare"><span>الأجرة</span><strong>'+S.fare+' ريال</strong></div><div class="row"><button class="btn g" id="b-acc">قبول ✅</button><button class="btn o" id="b-rej">رفض ❌</button></div>'}
+  else if(st==='toPickup'){dh+='<div class="status">توجّه لاستلام الراكب 🚗💨</div><div class="destination">الوجهة<b>'+R[S.to].e+' '+R[S.to].n+'</b></div>'}
   else if(st==='arrived'){dh+='<div class="status">وصلت للراكب 🎉</div><button class="btn" id="b-start">ابدأ الرحلة 🛣️</button>'}
-  else if(st==='onTrip'){dh+='<div class="status">رايح لـ '+R[S.to].n+'… 🛣️</div>'}
+  else if(st==='onTrip'){dh+='<div class="status">في الطريق إلى الوجهة 🛣️</div><div class="destination">الوجهة<b>'+R[S.to].e+' '+R[S.to].n+'</b></div>'}
   else if(st==='done'){dh+='<div class="status">تمت الرحلة! +'+S.fare+' ريال 💰</div><button class="btn g" id="b-ok">تمام</button>'}
   $('driver').innerHTML=dh+'</div>';
 }
 
-function request(){if(S.from===S.to){SFX.no();toast('اختر مكانين مختلفين 😄');return}S.st='offered';SFX.req();render();if(S.auto)setTimeout(accept,1200)}
-function accept(){if(S.st!=='offered')return;S.st='toPickup';SFX.ok();render();moveCar(S.from,function(){S.st='arrived';SFX.horn();render();if(S.auto)setTimeout(start,1200)})}
+function request(){if(S.from===S.to){SFX.no();toast('اختر مكانين مختلفين 😄');return}S.st='offered';render();SFX.req();if(S.auto)setTimeout(accept,400)}
+function accept(){if(S.st!=='offered')return;S.st='toPickup';render();SFX.ok();moveCar(S.from,function(){S.st='arrived';render();SFX.horn();if(S.auto)setTimeout(start,400)})}
 function start(){if(S.st!=='arrived')return;S.st='onTrip';SFX.ok();render();moveCar(S.to,function(){S.st='done';S.earn+=S.fare;S.trips++;SFX.win();render()})}
 function reset(){S.st='idle';SFX.tap();moveCar('garage',function(){render()});render()}
 
@@ -129,13 +134,13 @@ document.addEventListener('click',function(e){
   var t=e.target.closest('button,input');if(!t)return;
   if(t.dataset&&t.dataset.k){S[t.dataset.k]=t.dataset.v;SFX.tap();render();return}
   switch(t.id){
-    case't-rider':S.tab='rider';SFX.tap();render();break;
-    case't-driver':S.tab='driver';SFX.tap();render();break;
+    case't-rider':S.tab='rider';render();SFX.tap();break;
+    case't-driver':S.tab='driver';render();SFX.tap();break;
     case'snd':S.sound=!S.sound;t.textContent=S.sound?'🔊':'🔇';SFX.tap();break;
     case'b-req':request();break;
     case'b-cancel':S.st='idle';SFX.no();render();break;
     case'auto':S.auto=t.checked;SFX.tap();break;
-    case'b-online':S.online=!S.online;SFX.tap();render();break;
+    case'b-online':S.online=!S.online;render();SFX.tap();break;
     case'b-acc':accept();break;
     case'b-rej':S.st='idle';SFX.no();toast('السائق رفض الطلب، جرب مرة ثانية');render();break;
     case'b-start':start();break;
